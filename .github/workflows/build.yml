@@ -79,8 +79,8 @@ jobs:
 
       - name: Build Static x264
         run: |
-          VL="https://videolan.org"
-          git clone --depth 1 "${VL}/x264.git"
+          VL="https://code.videolan.org"
+          git clone --depth 1 "${VL}/videolan/x264.git"
           cd x264
           ./configure --prefix=$PREFIX --enable-static --disable-cli --enable-pic
           make -j$(nproc) install

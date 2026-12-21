@@ -47,8 +47,8 @@ jobs:
 
       - name: Build Static dav1d (AV1 Decoder)
         run: |
-          VL="https://videolan.org"
-          git clone --depth 1 "${VL}/dav1d.git"
+          VL="https://code.videolan.org"
+          git clone --depth 1 "${VL}/videolan/dav1d.git"
           meson setup dav1d/build dav1d \
             --prefix=$PREFIX \
             --default-library=static \

@@ -1,7 +1,7 @@
 name: Build Static FFmpeg (Clang x86_64)
 
 on:
-  workflow_dispatch: # Manual trigger from GitHub Actions tab
+  workflow_dispatch:
   push:
     branches:
       - master
@@ -29,13 +29,14 @@ jobs:
       - name: Install Clang & Build Tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y clang lld llvm nasm yasm cmake ninja-build meson pkg-config autoconf automake libtool git
+          sudo apt-get install -y clang lld llvm nasm cmake ninja-build meson pkg-config autoconf automake libtool git
           sudo mkdir -p $PREFIX/lib/pkgconfig
           sudo chown -R $USER:$USER $PREFIX
 
       - name: Build Static libopus
         run: |
-          git clone --depth 1 https://github.com
+          GH="https://github.com"
+          git clone --depth 1 "${GH}/xiph/opus.git"
           cmake -B opus/build -S opus -G Ninja \
             -DCMAKE_INSTALL_PREFIX=$PREFIX \
             -DCMAKE_C_COMPILER=clang \
@@ -46,7 +47,8 @@ jobs:
 
       - name: Build Static dav1d (AV1 Decoder)
         run: |
-          git clone --depth 1 https://videolan.org
+          VL="https://videolan.org"
+          git clone --depth 1 "${VL}/dav1d.git"
           meson setup dav1d/build dav1d \
             --prefix=$PREFIX \
             --default-library=static \
@@ -56,7 +58,8 @@ jobs:
 
       - name: Build Static libjxl (JPEG XL)
         run: |
-          git clone --depth 1 --recursive --shallow-submodules https://github.com
+          GH="https://github.com"
+          git clone --depth 1 --recursive --shallow-submodules "${GH}/libjxl/libjxl.git"
           cmake -B libjxl/build -S libjxl -G Ninja \
             -DCMAKE_INSTALL_PREFIX=$PREFIX \
             -DCMAKE_C_COMPILER=clang \
@@ -76,7 +79,8 @@ jobs:
 
       - name: Build Static x264
         run: |
-          git clone --depth 1 https://videolan.org
+          VL="https://videolan.org"
+          git clone --depth 1 "${VL}/x264.git"
           cd x264
           ./configure --prefix=$PREFIX --enable-static --disable-cli --enable-pic
           make -j$(nproc) install
